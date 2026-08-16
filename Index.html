@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Automoción y Mecánica Emily SLU | Taller Mecánico en Granada</title>
+<meta name="description" content="Taller mecánico en Granada. Mantenimiento, diagnosis electrónica, frenos, Pre-ITV y reparación de motor. Pide cita por WhatsApp.">
+
+<style>
+  :root{
+    --carbon-950:#0A0B0D;
+    --carbon-900:#111316;
+    --carbon-800:#181B1F;
+    --carbon-700:#22262B;
+    --carbon-600:#2E3339;
+    --amber-400:#FFC533;
+    --amber-500:#FFB020;
+    --text-100:#F5F5F4;
+    --text-400:#9CA0A5;
+    --text-500:#7C8085;
+    --text-600:#5C6065;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--carbon-950);
+    color:var(--text-100);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+
+  h1,h2,h3,.font-display{
+    font-family: "Arial Narrow", "Helvetica Neue Condensed", Impact, Haettenschweiler, sans-serif;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    font-weight:800;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  svg{ display:block; }
+
+  ::selection{ background:var(--amber-500); color:var(--carbon-950); }
+  :focus-visible{ outline:2px solid var(--amber-500); outline-offset:3px; }
+
+  .container{ max-width:1152px; margin:0 auto; padding:0 20px; }
+
+  /* ============ NAV ============ */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background:rgba(10,11,13,0.9);
+    border-bottom:1px solid var(--carbon-700);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-badge{
+    width:36px; height:36px; border-radius:6px; background:var(--amber-500); color:var(--carbon-950);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Arial Narrow", sans-serif; font-weight:800; font-size:18px;
+  }
+  .brand-name{ font-family:"Arial Narrow", sans-serif; font-weight:700; font-size:14px; letter-spacing:0.03em; text-transform:uppercase; }
+  .brand-name span{ color:var(--amber-500); }
+
+  .btn-call{
+    display:flex; align-items:center; gap:8px; border:1px solid var(--carbon-600); border-radius:6px;
+    padding:9px 14px; font-size:13px; font-weight:600; transition:border-color .2s ease;
+  }
+  .btn-call:hover{ border-color:var(--amber-500); }
+  .btn-call svg{ width:16px; height:16px; color:var(--amber-500); }
+
+  /* ============ HERO ============ */
+  .hero{ position:relative; padding:150px 0 70px; overflow:hidden; }
+  .glow{ position:absolute; width:280px; height:280px; border-radius:50%; filter:blur(70px); z-index:0; }
+  .glow-amber{ top:-90px; right:-90px; background:rgba(255,176,32,0.12); }
+  .glow-orange{ top:160px; left:-90px; background:rgba(255,90,31,0.12); }
+  .hero-inner{ position:relative; z-index:1; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px; color:var(--amber-500);
+    font-family:"Arial Narrow", sans-serif; font-size:13px; font-weight:700;
+    letter-spacing:0.2em; text-transform:uppercase; margin-bottom:18px;
+  }
+  .eyebrow-line{ width:32px; height:2px; background:var(--amber-500); }
+
+  .hero h1{ font-size:42px; line-height:0.98; max-width:600px; }
+  .hero h1 .accent{ display:block; color:var(--amber-500); margin-top:2px; }
+  .hero p.lead{ margin-top:22px; color:var(--text-400); font-size:16px; max-width:460px; line-height:1.65; }
+  .hero-ctas{ margin-top:30px; display:flex; flex-direction:column; gap:14px; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-family:"Arial Narrow", sans-serif; font-weight:700; font-size:14px;
+    letter-spacing:0.03em; text-transform:uppercase; border-radius:6px; padding:16px 24px;
+    border:1px solid transparent; cursor:pointer;
+    transition: background-color .2s ease, border-color .2s ease, transform .15s ease;
+  }
+  .btn svg{ width:19px; height:19px; }
+  .btn-primary{ background:var(--amber-500); color:var(--carbon-950); box-shadow:0 10px 25px -8px rgba(255,176,32,0.4); }
+  .btn-primary:hover{ background:var(--amber-400); }
+  .btn-outline{ border-color:var(--carbon-600); color:var(--text-100); }
+  .btn-outline:hover{ border-color:var(--amber-500); }
+
+  .trust-row{ margin-top:34px; display:flex; align-items:center; gap:12px; }
+  .stars{ display:flex; gap:2px; color:var(--amber-500); }
+  .stars svg{ width:16px; height:16px; }
+  .trust-row p{ font-size:13px; color:var(--text-400); }
+  .trust-row strong{ color:var(--text-100); font-weight:700; }
+
+  /* ============ HAZARD STRIPE ============ */
+  .hazard-strip{
+    height:12px; width:100%;
+    background: repeating-linear-gradient(135deg, var(--amber-500), var(--amber-500) 12px, var(--carbon-950) 12px, var(--carbon-950) 24px);
+  }
+
+  /* ============ SECTIONS ============ */
+  .section{ padding:64px 0; }
+  .section-dark{ background:var(--carbon-900); }
+  .section-head{ max-width:480px; margin-bottom:44px; }
+  .section-head .eyebrow{ margin-bottom:12px; }
+  .section-head h2{ font-size:30px; }
+
+  .grid{ display:grid; grid-template-columns:1fr; gap:18px; }
+
+  .card{
+    background:var(--carbon-800); border:1px solid var(--carbon-700); border-radius:10px; padding:26px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .card:hover{ transform:translateY(-3px); border-color:var(--amber-500); }
+
+  .icon-box{
+    width:44px; height:44px; border-radius:8px; background:rgba(255,176,32,0.1);
+    display:flex; align-items:center; justify-content:center; margin-bottom:18px;
+  }
+  .icon-box svg{ width:20px; height:20px; color:var(--amber-500); }
+
+  .card h3{ font-family:"Arial Narrow", sans-serif; font-weight:700; text-transform:none; letter-spacing:0; font-size:17px; margin-bottom:8px; }
+  .card p{ font-size:14px; color:var(--text-400); line-height:1.6; }
+
+  .card-cta{ background:var(--amber-500); border-radius:10px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; }
+  .card-cta h3{ color:var(--carbon-950); font-size:17px; text-transform:uppercase; margin-bottom:8px; }
+  .card-cta p{ color:rgba(10,11,13,0.75); font-size:14px; line-height:1.6; }
+  .card-cta .cta-link{ margin-top:18px; display:inline-flex; align-items:center; gap:8px; color:var(--carbon-950); font-weight:700; font-size:14px; }
+  .card-cta .cta-link svg{ width:16px; height:16px; }
+
+  /* ============ REVIEWS ============ */
+  .rating-block{ display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:52px; }
+  .rating-number{ display:flex; align-items:flex-end; gap:10px; }
+  .rating-number .big{ font-family:"Arial Narrow", sans-serif; font-weight:800; font-size:56px; line-height:1; }
+  .rating-number .of5{ color:var(--text-500); font-family:"Arial Narrow", sans-serif; font-size:20px; padding-bottom:4px; }
+  .rating-block .stars{ margin-top:14px; }
+  .rating-block .stars svg{ width:22px; height:22px; }
+  .rating-block .caption{ font-size:13px; color:var(--text-400); margin-top:12px; }
+
+  .review-card p.quote{ font-size:14px; color:#D4D6D8; line-height:1.65; margin:14px 0 18px; }
+  .review-card .stars{ margin-bottom:0; }
+  .review-card .stars svg{ width:15px; height:15px; }
+  .review-card .name{ font-family:"Arial Narrow", sans-serif; font-weight:700; font-size:14px; text-transform:none; letter-spacing:0; }
+  .review-card .src{ font-size:12px; color:var(--text-500); margin-top:2px; }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns:1fr; gap:36px; align-items:start; }
+  .contact-grid p.lead{ color:var(--text-400); font-size:15px; max-width:420px; line-height:1.65; margin:22px 0 30px; }
+  .contact-ctas{ display:flex; flex-direction:column; gap:14px; margin-bottom:34px; }
+  .btn-block{ width:100%; }
+
+  .address-row{ display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--text-400); }
+  .address-row svg{ width:16px; height:16px; color:var(--amber-500); flex-shrink:0; margin-top:2px; }
+  .address-row .hint{ font-size:12px; color:var(--text-600); display:block; margin-top:2px; }
+
+  .hours-card{ background:var(--carbon-800); border:1px solid var(--carbon-700); border-radius:10px; padding:28px; }
+  .hours-title{ display:flex; align-items:center; gap:9px; margin-bottom:22px; }
+  .hours-title svg{ width:19px; height:19px; color:var(--amber-500); }
+  .hours-title span{ font-family:"Arial Narrow", sans-serif; font-weight:700; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; }
+  .hours-list li{ display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--carbon-700); font-size:14px; }
+  .hours-list li:last-child{ border-bottom:none; }
+  .hours-list .day{ color:var(--text-400); }
+  .hours-list .time{ font-weight:700; }
+  .hours-list .closed{ font-weight:700; color:var(--text-500); }
+
+  .note-row{ display:flex; align-items:flex-start; gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid var(--carbon-700); }
+  .note-dot{ width:8px; height:8px; border-radius:50%; background:var(--amber-500); margin-top:5px; flex-shrink:0; }
+  .note-row p{ font-size:12px; color:var(--text-500); line-height:1.6; }
+
+  /* ============ FOOTER ============ */
+  .footer{ padding:38px 0 0; background:var(--carbon-950); border-top:1px solid var(--carbon-700); }
+  .footer-top{ display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center; padding-bottom:26px; }
+  .footer-brand{ display:flex; align-items:center; gap:10px; }
+  .footer-brand-badge{
+    width:32px; height:32px; border-radius:6px; background:var(--amber-500); color:var(--carbon-950);
+    display:flex; align-items:center; justify-content:center; font-family:"Arial Narrow", sans-serif; font-weight:800; font-size:15px;
+  }
+  .footer-brand-text p:first-child{ font-family:"Arial Narrow", sans-serif; font-weight:700; font-size:13px; text-transform:uppercase; }
+  .footer-brand-text p:last-child{ font-size:11px; color:var(--text-500); }
+  .footer-links{ display:flex; gap:22px; font-size:12px; color:var(--text-500); }
+  .footer-links a:hover{ color:var(--amber-500); }
+  .footer-bottom{ border-top:1px solid var(--carbon-800); padding:18px 0; text-align:center; }
+  .footer-bottom p{ font-size:11px; color:var(--text-600); }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+  .rise{ animation:rise .6s ease-out both; }
+  .rise-1{ animation-delay:.05s; }
+  .rise-2{ animation-delay:.15s; }
+  .rise-3{ animation-delay:.25s; }
+  .rise-4{ animation-delay:.35s; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .rise{ animation:none; opacity:1; transform:none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (min-width:640px){
+    .hero h1{ font-size:56px; }
+    .hero-ctas{ flex-direction:row; align-items:center; }
+    .btn{ width:auto; }
+    .grid-2{ grid-template-columns:repeat(2,1fr); }
+    .grid-3{ grid-template-columns:repeat(3,1fr); }
+    .contact-ctas{ flex-direction:row; }
+    .btn-block{ flex:1; }
+    .footer-top{ flex-direction:row; justify-content:space-between; text-align:left; }
+    .footer-bottom{ text-align:left; }
+  }
+
+  @media (min-width:960px){
+    .hero h1{ font-size:66px; }
+    .grid-3-lg{ grid-template-columns:repeat(3,1fr); }
+    .contact-grid{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ CONFIG RÁPIDA (edita aquí tus datos reales) ============ -->
+<!--
+  Teléfono WhatsApp: cambia 34600000000 por tu número real (formato internacional sin +)
+  Teléfono llamada:  cambia +34600000000
+  Dirección:         cambia el texto y el enlace de Google Maps
+-->
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">E</span>
+      <span class="brand-name">EMILY <span>MECÁNICA</span></span>
+    </a>
+    <a href="tel:+34600000000" class="btn-call" aria-label="Llamar al taller">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.98.8l.7 3.5a1 1 0 01-.5 1.06L7 9.5a12 12 0 006.5 6.5l1.14-1.46a1 1 0 011.06-.5l3.5.7a1 1 0 01.8.98V19a2 2 0 01-2 2h-1C9.16 21 3 14.84 3 7V5z"/></svg>
+      <span>Llamar</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+  <span class="glow glow-amber"></span>
+  <span class="glow glow-orange"></span>
+  <div class="container hero-inner">
+    <p class="eyebrow rise rise-1"><span class="eyebrow-line"></span>Taller mecánico · Granada</p>
+
+    <h1 class="rise rise-2">
+      Automoción y
+      <span class="accent">Mecánica Emily</span>
+    </h1>
+
+    <p class="lead rise rise-3">
+      Tu taller mecánico de confianza en Granada. Profesionalidad, rapidez y transparencia para tu vehículo.
+    </p>
+
+    <div class="hero-ctas rise rise-4">
+      <a href="https://wa.me/34600000000?text=Hola%2C%20quiero%20pedir%20cita%20en%20el%20taller" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.5.1-.3-.1-1.2-.4-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.3C3.5 14.5 3 13.3 3 12c0-4.9 4-8.9 9-8.9s9 4 9 8.9-4 9-9 9z"/></svg>
+        Pedir cita por WhatsApp
+      </a>
+      <a href="#servicios" class="btn btn-outline">
+        Ver servicios
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+      </a>
+    </div>
+
+    <div class="trust-row rise rise-4">
+      <div class="stars">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" opacity="0.55"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+      </div>
+      <p><strong>4.8/5</strong> en Google · +200 reseñas</p>
+    </div>
+  </div>
+</section>
+
+<div class="hazard-strip"></div>
+
+<!-- ============ SERVICIOS ============ -->
+<section id="servicios" class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Qué hacemos</p>
+      <h2>Servicios del taller</h2>
+    </div>
+
+    <div class="grid grid-2 grid-3-lg">
+
+      <div class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2M4.2 6.2l1.4 1.4M18.4 16.4l1.4 1.4M3 12h2m14 0h2M4.2 17.8l1.4-1.4M18.4 7.6l1.4-1.4M9 12a3 3 0 106 0 3 3 0 00-6 0z"/></svg>
+        </div>
+        <h3>Mantenimiento y cambio de aceite</h3>
+        <p>Cambio de aceite, filtros y puesta a punto general para que tu coche no te falle nunca.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v4M15 3v4M4 9h16M6 9v10a2 2 0 002 2h8a2 2 0 002-2V9M10 13l2 2 4-4"/></svg>
+        </div>
+        <h3>Diagnosis electrónica</h3>
+        <p>Diagnóstico por ordenador y reparación de averías eléctricas y electrónicas del vehículo.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path stroke-linecap="round" d="M12 4v2.4M12 17.6V20M4 12h2.4M17.6 12H20"/></svg>
+        </div>
+        <h3>Frenos, suspensión y neumáticos</h3>
+        <p>Revisión y sustitución de pastillas, discos, amortiguadores y ruedas con garantía.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Mantenimiento Pre-ITV</h3>
+        <p>Preparamos y revisamos tu vehículo para que pase la ITV a la primera, sin sorpresas.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.1-3.1a5 5 0 01-6.6 6.6l-6.2 6.2a2 2 0 01-2.8-2.8l6.2-6.2a5 5 0 016.6-6.6l-3.1 3.1z"/></svg>
+        </div>
+        <h3>Motor y mecánica compleja</h3>
+        <p>Reparación de motor, embrague, distribución y averías de alta complejidad mecánica.</p>
+      </div>
+
+      <div class="card-cta">
+        <div>
+          <h3>¿No ves tu avería?</h3>
+          <p>Cuéntanos qué le pasa a tu coche y te decimos cómo lo resolvemos.</p>
+        </div>
+        <a href="https://wa.me/34600000000?text=Hola%2C%20tengo%20una%20aver%C3%ADa%20y%20quiero%20consultarla" target="_blank" rel="noopener" class="cta-link">
+          Consultar por WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEÑAS ============ -->
+<section class="section">
+  <div class="container">
+
+    <div class="rating-block">
+      <p class="eyebrow">Lo que dicen de nosotros</p>
+      <div class="rating-number">
+        <span class="big">4.8</span>
+        <span class="of5">/ 5</span>
+      </div>
+      <div class="stars">
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        <svg viewBox="0 0 20 20" fill="currentColor" opacity="0.55"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+      </div>
+      <p class="caption">Calificación en Google · Taller de confianza en Granada</p>
+    </div>
+
+    <div class="grid grid-3">
+
+      <div class="card review-card">
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        </div>
+        <p class="quote">"Un trato inmejorable, te explican todo con calma y sin tecnicismos. Se nota que les gusta lo que hacen."</p>
+        <p class="name">Antonio R.</p>
+        <p class="src">Cliente de Google</p>
+      </div>
+
+      <div class="card review-card">
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        </div>
+        <p class="quote">"Precios justos y presupuesto cerrado antes de tocar el coche. Ni una sorpresa en la factura final."</p>
+        <p class="name">María G.</p>
+        <p class="src">Cliente de Google</p>
+      </div>
+
+      <div class="card review-card">
+        <div class="stars">
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+          <svg viewBox="0 0 20 20" fill="currentColor"><path d="M9.05 2.93a1 1 0 011.9 0l1.44 4.42a1 1 0 00.95.69h4.65a1 1 0 01.59 1.81l-3.76 2.73a1 1 0 00-.36 1.12l1.44 4.42a1 1 0 01-1.54 1.12L10.6 16.5a1 1 0 00-1.18 0l-3.76 2.73a1 1 0 01-1.54-1.12l1.44-4.42a1 1 0 00-.36-1.12L1.44 9.85a1 1 0 01.59-1.81h4.65a1 1 0 00.95-.69l1.42-4.42z"/></svg>
+        </div>
+        <p class="quote">"Llevé el coche por la mañana con una avería eléctrica y por la tarde ya estaba listo. Rapidez de verdad."</p>
+        <p class="name">Javier L.</p>
+        <p class="src">Cliente de Google</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO / UBICACIÓN ============ -->
+<section id="contacto" class="section section-dark" style="border-top:1px solid var(--carbon-700);">
+  <div class="container contact-grid">
+
+    <div>
+      <p class="eyebrow">Visítanos</p>
+      <h2 style="font-size:30px;">Contacto y ubicación</h2>
+      <p class="lead">Estamos en Granada. Escríbenos por WhatsApp, llámanos o pásate directamente por el taller.</p>
+
+      <div class="contact-ctas">
+        <a href="tel:+34600000000" class="btn btn-primary btn-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.98.8l.7 3.5a1 1 0 01-.5 1.06L7 9.5a12 12 0 006.5 6.5l1.14-1.46a1 1 0 011.06-.5l3.5.7a1 1 0 01.8.98V19a2 2 0 01-2 2h-1C9.16 21 3 14.84 3 7V5z"/></svg>
+          Llamar ahora
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Automoci%C3%B3n%20y%20Mec%C3%A1nica%20Emily%20SLU%20Granada" target="_blank" rel="noopener" class="btn btn-outline btn-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Cómo llegar
+        </a>
+      </div>
+
+      <div class="address-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Taller EMILY · Granada, España<span class="hint">(sustituye por la dirección exacta del taller)</span></span>
+      </div>
+    </div>
+
+    <div class="hours-card">
+      <div class="hours-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3.5 2"/></svg>
+        <span>Horario del taller</span>
+      </div>
+
+      <ul class="hours-list">
+        <li><span class="day">Lunes – Viernes</span><span class="time">08:30 – 13:30</span></li>
+        <li><span class="day">Lunes – Viernes</span><span class="time">16:00 – 19:30</span></li>
+        <li><span class="day">Sábado – Domingo</span><span class="closed">Cerrado</span></li>
+      </ul>
+
+      <div class="note-row">
+        <span class="note-dot"></span>
+        <p>Recomendamos pedir cita previa por WhatsApp para reducir el tiempo de espera.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <span class="footer-brand-badge">E</span>
+      <div class="footer-brand-text">
+        <p>Automoción y Mecánica Emily SLU</p>
+        <p>Taller mecánico en Granada</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="tel:+34600000000">Llamar</a>
+      <a href="https://wa.me/34600000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="#contacto">Ubicación</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Automoción y Mecánica Emily SLU. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+</body>
+</html>
